@@ -422,8 +422,8 @@
     var step = function () { return phCards.length > 1 ? phCards[1].offsetLeft - phCards[0].offsetLeft : phTrack.clientWidth; };
     var phUpdate = function () {
       var max = phTrack.scrollWidth - phTrack.clientWidth, x = phTrack.scrollLeft;
-      var first = Math.max(0, Math.min(phCards.length - 2, Math.round(x / step())));
-      if (phNow) phNow.innerHTML = pad2(first + 1) + '&ndash;' + pad2(first + 2);
+      var first = Math.max(0, Math.min(phCards.length - 3, Math.round(x / step())));
+      if (phNow) phNow.innerHTML = pad2(first + 1) + '&ndash;' + pad2(first + 3);
       if (phBar) {
         var w = phTrack.clientWidth / phTrack.scrollWidth;
         phBar.style.width = (w * 100) + '%';
@@ -434,7 +434,7 @@
     phTrack.addEventListener('scroll', phUpdate, { passive: true });
     addEventListener('resize', phUpdate);
     Array.prototype.forEach.call(phBtns, function (b) {
-      b.addEventListener('click', function () { phTrack.scrollBy({ left: step() * 2 * (+b.dataset.dir), behavior: 'smooth' }); });
+      b.addEventListener('click', function () { phTrack.scrollBy({ left: step() * 3 * (+b.dataset.dir), behavior: 'smooth' }); });
     });
     phTrack.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); phTrack.scrollBy({ left: step() * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' }); }

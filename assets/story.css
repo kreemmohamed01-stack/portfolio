@@ -359,7 +359,7 @@ html, body { overflow-x: clip !important; }
   --gap: clamp(16px, 3vw, 48px);
   --side: max(24px, calc((100vw - 1344px) / 2));
   display: grid; grid-auto-flow: column;
-  grid-auto-columns: calc((min(100vw, 1344px) - 48px - var(--gap)) / 2);
+  grid-auto-columns: calc((min(100vw, 1344px) - 48px - 2 * var(--gap)) / 3);
   gap: var(--gap);
   overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory; scroll-padding-inline: var(--side);
@@ -404,15 +404,17 @@ html, body { overflow-x: clip !important; }
   .phones-count { margin-left: 0; }
   .phones-nav { margin-left: auto; }
   .phones-btn { width: 42px; height: 42px; }
-  .phones-track { --gap: 14px; --side: 16px; grid-auto-columns: calc((100vw - 32px - 14px) / 2); }
-  .phone { padding: 6px; border-radius: 28px; }
-  .phone video { border-radius: 23px; }
-  .phone-notch { top: 11px; height: 13px; }
+  .phones-track { --gap: 14px; --side: 16px; --gap: 10px; grid-auto-columns: calc((100vw - 32px - 20px) / 3); }
+  .phone { padding: 4px; border-radius: 18px; }
+  .phone video { border-radius: 14px; }
+  .phone-cat { display: none; }
+  .phone-notch { top: 8px; height: 8px; }
   .phone-cap { gap: 8px; }
   .phone-num { display: none; }
-  .phone-name { font-size: 15px; }
+  .phone-name { font-size: 12px; }
   .phone-cat { font-size: 10px; }
-  .phone-live { width: 32px; height: 32px; }
+  .phone-live { width: 26px; height: 26px; }
+  .phone-live .icon { width: 11px; height: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .phones .phone-card { opacity: 1; translate: none; transition: none; } }
 
