@@ -74,7 +74,6 @@
 .ps-talk { font-size: clamp(36px, 3.6vw, 60px); }
 .ps-cur { font-size: 13px; font-weight: 600; letter-spacing: .14em; color: var(--gray); }
 .is-featured .ps-cur { color: var(--gray-2); }
-.ps-cur-alt { margin-left: 8px; letter-spacing: .06em; opacity: .75; }
 .ps-order { justify-self: start; }
 .is-featured .btn-white { --hover-bg: #d9d9d9; }
 
@@ -161,3 +160,9 @@
   transition: opacity .3s ease, transform .45s var(--ease); pointer-events: none; max-width: calc(100% - 32px); text-align: center;
 }
 .ps-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.ps-curswitch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 12px; color: var(--gray); }
+.ps-curswitch > span { letter-spacing: .14em; text-transform: uppercase; margin-right: 4px; }
+.ps-curswitch button { font: inherit; font-weight: 600; letter-spacing: .08em; padding: 6px 10px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; cursor: pointer; opacity: .6; transition: opacity .2s; }
+.ps-curswitch button:hover { opacity: 1; }
+.ps-curswitch button.is-on { opacity: 1; background: var(--gray); border-color: var(--gray); color: #000; }
+.ps-curswitch small { flex-basis: 100%; margin-top: 4px; opacity: .7; }

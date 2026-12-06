@@ -54,8 +54,7 @@ const PRICING_DATA = {
         blurb: "You add every product yourself — and save a lot",
         cover: "photo",
         highlight: true,
-        price: 12000,
-        aed: 2200,
+        price: 20000,
         currency: "EGP",
         hostingUpgrade: 2000,
         features: [
@@ -162,7 +161,7 @@ const PRICING_DATA = {
     compare: {
       headers: ["Feature", "Essential", "Premium", "Signature"],
       rows: [
-        ["Price", "2,200 AED · 12,000 EGP", "13,000 EGP", "14,000 EGP"],
+        ["Price", "20,000 EGP", "13,000 EGP", "14,000 EGP"],
         ["Products added by me", "—", "100", "200"],
         ["Products you add yourself", "Unlimited, free", "Unlimited, free", "Unlimited, free"],
         ["Extra products added by me", "—", "+1,000 EGP / 50", "+500 EGP / 50"],
