@@ -19,6 +19,9 @@
     var ps = D[cat].plans.map(function (p) { return p.configurable ? p.basePrice : p.price; }).filter(function (x) { return x; });
     return Math.min.apply(null, ps);
   }
+  function aedTotal(plan) {
+    return Math.round(plan.aed * total(plan) / plan.price);
+  }
   function total(plan) {
     var st = state[plan.id] || { extra: 0, ai: false, host: false };
     var hostAdd = plan.hostingUpgrade && st.host ? plan.hostingUpgrade : 0;
@@ -98,6 +101,7 @@
     var price;
     if (plan.configurable) price = '<span class="ps-price-num" data-total>' + fmt(total(plan)) + '</span><span class="ps-cur">EGP</span>';
     else if (plan.price === null) price = '<span class="ps-price-num ps-talk">' + (plan.priceLabel || 'Let\'s Talk') + '</span>';
+    else if (plan.aed) price = '<span class="ps-price-num" data-total-aed>' + fmt(aedTotal(plan)) + '</span><span class="ps-cur">AED</span><span class="ps-cur ps-cur-alt">&middot; <span' + (plan.hostingUpgrade ? ' data-total' : '') + '>' + fmt(total(plan)) + '</span> EGP</span>';
     else price = '<span class="ps-price-num"' + (plan.hostingUpgrade ? ' data-total' : '') + '>' + fmt(total(plan)) + '</span><span class="ps-cur">' + (plan.currency || 'EGP') + '</span>';
     var calc = '';
     if (plan.hostingUpgrade && !state[plan.id]) state[plan.id] = { extra: 0, ai: false, host: false };
@@ -161,6 +165,8 @@
     if (pr) pr.textContent = fmt(plan.baseProducts + st.extra * plan.productStep);
     var t = art.querySelector('[data-total]');
     t.textContent = fmt(total(plan));
+    var a = art.querySelector('[data-total-aed]');
+    if (a) { a.textContent = fmt(aedTotal(plan)); t = a; }
     t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump');
   }
 
