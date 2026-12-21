@@ -180,6 +180,16 @@
       mo.observe(root, { attributes: true, attributeFilter: ['class'] });
     } else heroIntro(); // don't wait for every image/video to load
   })();
+  (function heroClip() {
+    var v = document.querySelector('#heroVideo video');
+    if (!v) return;
+    var root = document.documentElement;
+    if (!root.classList.contains('intro-lock')) return play(v);
+    var mo = new MutationObserver(function () {
+      if (!root.classList.contains('intro-lock')) { mo.disconnect(); play(v); }
+    });
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+  })();
 
   /* ---------- hero video travels down into the next section ---------- */
   var hv = document.getElementById('heroVideo');
