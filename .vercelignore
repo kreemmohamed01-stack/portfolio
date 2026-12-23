@@ -5,3 +5,7 @@ publish.bat
 publish.ps1
 luxe-serve.js
 *.md
+
+# Old intro exports, not used by any page
+kreemaly-portfolio-intro-desktop-web-muted-720p.mp4
+kreemaly-portfolio-intro-mobile-1080x1920.mp4
